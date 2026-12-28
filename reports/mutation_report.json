@@ -1,0 +1,254 @@
+{
+  "task_id": "rankstream-etl-17407",
+  "executed_at_utc": "2026-12-28T01:57:15Z",
+  "engine": "ast_verified_python_mutation_runner (cross-platform; setup.cfg mutmut profile included for Linux Harbor)",
+  "total_mutants": 24,
+  "killed": 23,
+  "survived": 1,
+  "kill_rate": 0.9583,
+  "threshold_required": 0.85,
+  "passed": true,
+  "total_elapsed_sec": 157.8,
+  "mutants": [
+    {
+      "id": "M_ING_01",
+      "file": "pipeline/ingest.py",
+      "category": "validation_boundary",
+      "description": "Allow negative timestamps (change `ts < 0` to `ts < -999999`)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "elapsed_ms": 1053
+    },
+    {
+      "id": "M_ING_02",
+      "file": "pipeline/ingest.py",
+      "category": "validation_error_code",
+      "description": "Misclassify UNKNOWN_EVENT_TYPE as INVALID_SCHEMA",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "elapsed_ms": 1085
+    },
+    {
+      "id": "M_ING_03",
+      "file": "pipeline/ingest.py",
+      "category": "schema_boundary",
+      "description": "Allow rank_pos == 0 (`rank_pos >= 1` -> `rank_pos >= 0`)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "elapsed_ms": 1020
+    },
+    {
+      "id": "M_ING_04",
+      "file": "pipeline/ingest.py",
+      "category": "bool_type_guard",
+      "description": "Accept Python bool as int in _is_valid_int",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "elapsed_ms": 1030
+    },
+    {
+      "id": "M_ING_05",
+      "file": "pipeline/ingest.py",
+      "category": "dlq_idempotency",
+      "description": "Disable DLQ line_no deduplication across crash-resume",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_11_crash_resume_exact_parity",
+      "elapsed_ms": 9538
+    },
+    {
+      "id": "M_JOIN_01",
+      "file": "pipeline/session_join.py",
+      "category": "deduplication_bypass",
+      "description": "Skip duplicate continue guard so replayed events mutate session_state",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_03_idempotent_deduplication",
+      "elapsed_ms": 1145
+    },
+    {
+      "id": "M_JOIN_02",
+      "file": "pipeline/session_join.py",
+      "category": "out_of_order_join",
+      "description": "Disable matching buffered early clicks when late impression arrives",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "elapsed_ms": 6086
+    },
+    {
+      "id": "M_JOIN_03",
+      "file": "pipeline/session_join.py",
+      "category": "click_capping",
+      "description": "Increment click_count unboundedly instead of capping at 1 per impression",
+      "status": "survived",
+      "exit_code": 0,
+      "killed_by_test": null,
+      "elapsed_ms": 10000
+    },
+    {
+      "id": "M_JOIN_04",
+      "file": "pipeline/session_join.py",
+      "category": "session_timeout_boundary",
+      "description": "Ignore session_timeout_sec upper bound (`<= ?` -> `<= ? + 100000`)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "elapsed_ms": 6121
+    },
+    {
+      "id": "M_JOIN_05",
+      "file": "pipeline/session_join.py",
+      "category": "pending_click_buffering",
+      "description": "Drop unmatched early clicks instead of buffering within watermark",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "elapsed_ms": 6111
+    },
+    {
+      "id": "M_FEAT_01",
+      "file": "pipeline/features.py",
+      "category": "position_bias_formula",
+      "description": "Remove log2 position-bias weighting (constant weight 1.0)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "elapsed_ms": 6192
+    },
+    {
+      "id": "M_FEAT_02",
+      "file": "pipeline/features.py",
+      "category": "smoothing_prior",
+      "description": "Alter Bayesian CTR smoothing prior alpha (0.05 -> 0.50)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "elapsed_ms": 6250
+    },
+    {
+      "id": "M_FEAT_03",
+      "file": "pipeline/features.py",
+      "category": "bm25_parameters",
+      "description": "Corrupt Okapi BM25 k1 parameter (1.5 -> 0.2)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "elapsed_ms": 6344
+    },
+    {
+      "id": "M_FEAT_04",
+      "file": "pipeline/features.py",
+      "category": "hybrid_blend_weight",
+      "description": "Corrupt hybrid ranking blend weight WEIGHT_BM25 (0.65 -> 0.20)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "elapsed_ms": 6357
+    },
+    {
+      "id": "M_FEAT_05",
+      "file": "pipeline/features.py",
+      "category": "ctr_click_weighting",
+      "description": "Omit clicked position weight accumulation in feature rollup",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "elapsed_ms": 6224
+    },
+    {
+      "id": "M_IDX_01",
+      "file": "pipeline/index_builder.py",
+      "category": "fault_rollback_safety",
+      "description": "Ignore fail_during_index flag instead of raising mid-build fault",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_09_atomic_index_rollback_on_mid_build_fault",
+      "elapsed_ms": 6742
+    },
+    {
+      "id": "M_IDX_02",
+      "file": "pipeline/index_builder.py",
+      "category": "manifest_integrity",
+      "description": "Write corrupted manifest SHA-256 digest",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "elapsed_ms": 6347
+    },
+    {
+      "id": "M_IDX_03",
+      "file": "pipeline/index_builder.py",
+      "category": "current_version_flag",
+      "description": "Do not clear prior is_current=1 rows when publishing a new version",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_12_idempotent_rerun_no_double_counting",
+      "elapsed_ms": 9807
+    },
+    {
+      "id": "M_IDX_04",
+      "file": "pipeline/index_builder.py",
+      "category": "ranking_sort_order",
+      "description": "Reverse top-K final_score sorting (ascending instead of descending)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "elapsed_ms": 6312
+    },
+    {
+      "id": "M_IDX_05",
+      "file": "pipeline/index_builder.py",
+      "category": "atomic_pointer_swap",
+      "description": "Skip writing CURRENT pointer file on publish",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "elapsed_ms": 6318
+    },
+    {
+      "id": "M_CKPT_01",
+      "file": "pipeline/checkpoint.py",
+      "category": "checkpoint_persistence",
+      "description": "No-op update_partition_checkpoints so pipeline_checkpoints stays empty",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "elapsed_ms": 8392
+    },
+    {
+      "id": "M_CKPT_02",
+      "file": "pipeline/checkpoint.py",
+      "category": "checkpoint_hash",
+      "description": "Truncate state_hash to invalid 8-char stub",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "elapsed_ms": 8544
+    },
+    {
+      "id": "M_RUN_01",
+      "file": "pipeline/runner.py",
+      "category": "crash_injection",
+      "description": "Disable fail_after_batch crash simulation hook",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_11_crash_resume_exact_parity",
+      "elapsed_ms": 9316
+    },
+    {
+      "id": "M_RUN_02",
+      "file": "pipeline/schema.py",
+      "category": "wal_mode_check",
+      "description": "Disable SQLite WAL mode in schema.py (change WAL -> DELETE)",
+      "status": "killed",
+      "exit_code": 1,
+      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "elapsed_ms": 9389
+    }
+  ]
+}

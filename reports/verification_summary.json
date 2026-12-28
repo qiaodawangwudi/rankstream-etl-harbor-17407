@@ -1,0 +1,57 @@
+{
+  "task_id": "rankstream-etl-17407",
+  "verified_at_utc": "2026-12-28T02:06:23Z",
+  "ac1_seed_determinism": {
+    "sha256_run1": "da938f152987cc15dc3f99f64e5ae6f9c9baa75e32318020ce77d7bf9dc04a69",
+    "sha256_run2": "da938f152987cc15dc3f99f64e5ae6f9c9baa75e32318020ce77d7bf9dc04a69",
+    "match": true
+  },
+  "ac2_empty_submission": {
+    "exit_code": 1,
+    "failed_as_expected": true,
+    "tail": [
+      "FAILED ..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_13_dynamic_fresh_query_stream_anti_cheat",
+      "FAILED ..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_14_schema_and_audit_invariants",
+      "======================== 13 failed, 1 passed in 1.41s ========================="
+    ]
+  },
+  "ac2_reference_solution": {
+    "exit_code": 0,
+    "passed": true,
+    "tail": [
+      "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_14_schema_and_audit_invariants PASSED [100%]",
+      "",
+      "============================= 14 passed in 9.27s =============================="
+    ]
+  },
+  "ac4_milestones": {
+    "baseline_exit_codes": {
+      "check_m1.py": 0,
+      "check_m2.py": 1,
+      "check_m3.py": 1,
+      "check_m4.py": 1
+    },
+    "solved_exit_codes": {
+      "check_m1.py": 0,
+      "check_m2.py": 0,
+      "check_m3.py": 0,
+      "check_m4.py": 0
+    },
+    "gating_valid": true
+  },
+  "ac5_anti_cheat_checks": {
+    "dockerfile_isolated": true,
+    "dockerfile_leaks": [],
+    "all_lf_clean": true,
+    "crlf_files": [],
+    "negative_empty_baseline_rejected": true,
+    "negative_drop_all_cheat_rejected": true,
+    "negative_hardcoded_topk_cheat_rejected": true
+  },
+  "ac6_pii_secret_scan": {
+    "files_scanned": 44,
+    "findings_count": 0,
+    "clean": true
+  },
+  "overall_passed": true
+}

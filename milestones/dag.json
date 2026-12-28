@@ -1,0 +1,75 @@
+{
+  "task_id": "rankstream-etl-17407",
+  "title": "B4 Data Pipeline Refactoring: Search & Recommendation (Hard)",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Baseline Fault Reproduction & Deterministic Stream Validation",
+      "depends_on": [],
+      "estimated_minutes": 45,
+      "files_touched": [
+        "pipeline/seed_events.py",
+        "pipeline/schema.py"
+      ],
+      "invariants": [
+        "Deterministic 60,000-event Search & Recommendation stream reproduces identical SHA-256 across runs",
+        "Legacy monolithic pipeline visibly fails validation, memory, and fault-isolation checks"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m1.py"
+    },
+    {
+      "id": "M2",
+      "name": "Streaming Ingestion, Schema Validation, DLQ Routing & Deduplication",
+      "depends_on": ["M1"],
+      "estimated_minutes": 90,
+      "files_touched": [
+        "pipeline/schema.py",
+        "pipeline/ingest.py"
+      ],
+      "invariants": [
+        "Line-by-line streaming validation quarantines MALFORMED_JSON, NEGATIVE_TIMESTAMP, UNKNOWN_EVENT_TYPE, and INVALID_SCHEMA into dead_letter_events.jsonl without aborting",
+        "Composite PRIMARY KEY (event_id, partition_id, offset_seq) enforces exact idempotent deduplication across batches and restarts"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m2.py"
+    },
+    {
+      "id": "M3",
+      "name": "Bounded-Memory Watermark Session Join & Position-Weighted CTR / BM25 Features",
+      "depends_on": ["M2"],
+      "estimated_minutes": 150,
+      "files_touched": [
+        "pipeline/session_join.py",
+        "pipeline/features.py"
+      ],
+      "invariants": [
+        "SQLite-backed watermark session join handles cross-batch clicks and out-of-order early clicks within watermark_sec=300 and session_timeout_sec=1800 while capping <=1 click per impression",
+        "Peak Python heap via tracemalloc stays <= 32 MB on the full 60,000-event stream",
+        "Exact position-bias smoothed CTR (1/log2(rank_pos+1)) and Okapi BM25 (k1=1.5, b=0.75) match specification"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m3.py"
+    },
+    {
+      "id": "M4",
+      "name": "Two-Phase Atomic Serving Index Publish, Rollback Safety & WAL Crash-Resume Parity",
+      "depends_on": ["M2", "M3"],
+      "estimated_minutes": 120,
+      "files_touched": [
+        "pipeline/index_builder.py",
+        "pipeline/checkpoint.py",
+        "pipeline/runner.py"
+      ],
+      "invariants": [
+        "Staged serving/versions/<version_id>/serving_index.sqlite + SHA-256 manifest.json + atomic os.replace() CURRENT swap",
+        "fail_during_index=True preserves the prior live CURRENT serving index 100% intact",
+        "Per-batch atomic WAL pipeline_checkpoints guarantee fail_after_batch=5 crash-resume produces exact parity with uninterrupted runs"
+      ],
+      "checkpoint": "milestones/checkpoints/check_m4.py"
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2", "reason": "Validated stream and WAL schema tables are required before streaming ingestion"},
+    {"from": "M2", "to": "M3", "reason": "Clean deduplicated event stream feeds bounded watermark join and feature formulas"},
+    {"from": "M2", "to": "M4", "reason": "Idempotent raw_events and DLQ tracking are required for crash-resume checkpoint parity"},
+    {"from": "M3", "to": "M4", "reason": "Verified item_features and BM25 structures are required for staged serving index publication"}
+  ]
+}

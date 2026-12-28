@@ -1,0 +1,32 @@
+version = "1.0"
+
+[metadata]
+author_name = "agy-pro-studio"
+author_email = "agy-pro-studio@users.noreply.github.com"
+difficulty = "hard"
+category = "backend"
+domain = "search-and-recommendation"
+task_type = "data-pipeline-refactoring"
+tags = [
+    "search-and-recommendation",
+    "data-pipeline-refactoring",
+    "streaming-etl",
+    "sqlite-wal",
+    "watermark-session-join",
+    "atomic-index-publish",
+    "harbor",
+]
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
