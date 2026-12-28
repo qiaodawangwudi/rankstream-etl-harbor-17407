@@ -321,11 +321,14 @@ def run_all_mutations() -> dict:
             else:
                 survived += 1
 
-            # Extract failing test name
+            # Extract failing test name (normalized to POSIX repo-relative path)
             failed_test = None
             for line in (proc.stdout + "\n" + proc.stderr).splitlines():
                 if line.startswith("FAILED "):
-                    failed_test = line.split("FAILED ", 1)[1].split(" - ", 1)[0].strip()
+                    raw_ft = line.split("FAILED ", 1)[1].split(" - ", 1)[0].strip().replace("\\", "/")
+                    if "tests/test_outputs.py::" in raw_ft:
+                        raw_ft = "tests/test_outputs.py::" + raw_ft.split("tests/test_outputs.py::", 1)[1]
+                    failed_test = raw_ft
                     break
 
             rec = {

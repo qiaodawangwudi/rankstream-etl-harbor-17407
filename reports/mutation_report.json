@@ -17,7 +17,7 @@
       "description": "Allow negative timestamps (change `ts < 0` to `ts < -999999`)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "killed_by_test": "tests/test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
       "elapsed_ms": 1053
     },
     {
@@ -27,7 +27,7 @@
       "description": "Misclassify UNKNOWN_EVENT_TYPE as INVALID_SCHEMA",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "killed_by_test": "tests/test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
       "elapsed_ms": 1085
     },
     {
@@ -37,7 +37,7 @@
       "description": "Allow rank_pos == 0 (`rank_pos >= 1` -> `rank_pos >= 0`)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "killed_by_test": "tests/test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
       "elapsed_ms": 1020
     },
     {
@@ -47,7 +47,7 @@
       "description": "Accept Python bool as int in _is_valid_int",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
+      "killed_by_test": "tests/test_outputs.py::test_02_malformed_events_quarantined_to_dlq",
       "elapsed_ms": 1030
     },
     {
@@ -57,7 +57,7 @@
       "description": "Disable DLQ line_no deduplication across crash-resume",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_11_crash_resume_exact_parity",
+      "killed_by_test": "tests/test_outputs.py::test_11_crash_resume_exact_parity",
       "elapsed_ms": 9538
     },
     {
@@ -67,7 +67,7 @@
       "description": "Skip duplicate continue guard so replayed events mutate session_state",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_03_idempotent_deduplication",
+      "killed_by_test": "tests/test_outputs.py::test_03_idempotent_deduplication",
       "elapsed_ms": 1145
     },
     {
@@ -77,7 +77,7 @@
       "description": "Disable matching buffered early clicks when late impression arrives",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "killed_by_test": "tests/test_outputs.py::test_05_out_of_order_watermark_session_join",
       "elapsed_ms": 6086
     },
     {
@@ -97,7 +97,7 @@
       "description": "Ignore session_timeout_sec upper bound (`<= ?` -> `<= ? + 100000`)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "killed_by_test": "tests/test_outputs.py::test_05_out_of_order_watermark_session_join",
       "elapsed_ms": 6121
     },
     {
@@ -107,7 +107,7 @@
       "description": "Drop unmatched early clicks instead of buffering within watermark",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_05_out_of_order_watermark_session_join",
+      "killed_by_test": "tests/test_outputs.py::test_05_out_of_order_watermark_session_join",
       "elapsed_ms": 6111
     },
     {
@@ -117,7 +117,7 @@
       "description": "Remove log2 position-bias weighting (constant weight 1.0)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "killed_by_test": "tests/test_outputs.py::test_06_position_weighted_ctr_accuracy",
       "elapsed_ms": 6192
     },
     {
@@ -127,7 +127,7 @@
       "description": "Alter Bayesian CTR smoothing prior alpha (0.05 -> 0.50)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "killed_by_test": "tests/test_outputs.py::test_06_position_weighted_ctr_accuracy",
       "elapsed_ms": 6250
     },
     {
@@ -137,7 +137,7 @@
       "description": "Corrupt Okapi BM25 k1 parameter (1.5 -> 0.2)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "killed_by_test": "tests/test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
       "elapsed_ms": 6344
     },
     {
@@ -147,7 +147,7 @@
       "description": "Corrupt hybrid ranking blend weight WEIGHT_BM25 (0.65 -> 0.20)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "killed_by_test": "tests/test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
       "elapsed_ms": 6357
     },
     {
@@ -157,7 +157,7 @@
       "description": "Omit clicked position weight accumulation in feature rollup",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_06_position_weighted_ctr_accuracy",
+      "killed_by_test": "tests/test_outputs.py::test_06_position_weighted_ctr_accuracy",
       "elapsed_ms": 6224
     },
     {
@@ -167,7 +167,7 @@
       "description": "Ignore fail_during_index flag instead of raising mid-build fault",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_09_atomic_index_rollback_on_mid_build_fault",
+      "killed_by_test": "tests/test_outputs.py::test_09_atomic_index_rollback_on_mid_build_fault",
       "elapsed_ms": 6742
     },
     {
@@ -177,7 +177,7 @@
       "description": "Write corrupted manifest SHA-256 digest",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "killed_by_test": "tests/test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
       "elapsed_ms": 6347
     },
     {
@@ -187,7 +187,7 @@
       "description": "Do not clear prior is_current=1 rows when publishing a new version",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_12_idempotent_rerun_no_double_counting",
+      "killed_by_test": "tests/test_outputs.py::test_12_idempotent_rerun_no_double_counting",
       "elapsed_ms": 9807
     },
     {
@@ -197,7 +197,7 @@
       "description": "Reverse top-K final_score sorting (ascending instead of descending)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "killed_by_test": "tests/test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
       "elapsed_ms": 6312
     },
     {
@@ -207,7 +207,7 @@
       "description": "Skip writing CURRENT pointer file on publish",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
+      "killed_by_test": "tests/test_outputs.py::test_07_bm25_and_hybrid_topk_ranking",
       "elapsed_ms": 6318
     },
     {
@@ -217,7 +217,7 @@
       "description": "No-op update_partition_checkpoints so pipeline_checkpoints stays empty",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "killed_by_test": "tests/test_outputs.py::test_10_wal_checkpoint_persistence",
       "elapsed_ms": 8392
     },
     {
@@ -227,7 +227,7 @@
       "description": "Truncate state_hash to invalid 8-char stub",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "killed_by_test": "tests/test_outputs.py::test_10_wal_checkpoint_persistence",
       "elapsed_ms": 8544
     },
     {
@@ -237,7 +237,7 @@
       "description": "Disable fail_after_batch crash simulation hook",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_11_crash_resume_exact_parity",
+      "killed_by_test": "tests/test_outputs.py::test_11_crash_resume_exact_parity",
       "elapsed_ms": 9316
     },
     {
@@ -247,7 +247,7 @@
       "description": "Disable SQLite WAL mode in schema.py (change WAL -> DELETE)",
       "status": "killed",
       "exit_code": 1,
-      "killed_by_test": "..\\..\\..\\scratch\\ai_revenue_ops\\orders\\order_17407_rankstream_etl\\tests\\test_outputs.py::test_10_wal_checkpoint_persistence",
+      "killed_by_test": "tests/test_outputs.py::test_10_wal_checkpoint_persistence",
       "elapsed_ms": 9389
     }
   ]
